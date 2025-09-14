@@ -1,0 +1,67 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trilocor Employee Records</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link href="./css/webdatarocks.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="./css/webdatarockstheme.min.css" />
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <script src="./js/webdatarocks.toolbar.min.js"></script>
+    <script src="./js/webdatarocks.js"></script>
+    <script src="./js/webdatarocks.highcharts.js"></script>
+    <script src="./js/highcharts.js"></script>
+    <script src="./js/highcharts-more.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <div id="wdr-component"></div>
+    <div style="display: flex; position: absolute; top:5px; right:50px;">
+        <div>
+            <div>
+                <div class="dropdown show">
+                    <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                        style="width: 120px; height: 40px;">
+                        Language
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                        <a class="dropdown-item" href="?language=en.php">English</a>
+                        <a class="dropdown-item" href="?language=es.php">Español</a>
+                        <a class="dropdown-item" href="?language=de.php">Deutsch</a>
+                        <a class="dropdown-item" href="?language=it.php">Italiano</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="padding-left: 5px;">
+            <div>
+                <a href="?logout=1" class="btn btn-danger btn-lg active" role="button" aria-pressed="true"
+                    style="padding: 3% 10%; width: 120px; height: 40px;">Logout</a>
+            </div>
+        </div>
+    </div>
+    <div style="display: block;position: absolute; top:5px; left:50%;">
+        <div style='color:#E0E0E3; left: 50%; transform: translate(-50%);'><h2>Flag: 8968e77152ca51bdfa97674adadc4da5
+</h2></div>    </div>
+    <script src="./js/data.js"></script>
+    <script src="./js/setup.js"></script>
+    <script>var pivot=new WebDataRocks({container:"#wdr-component",toolbar:!0,height:490,global:{localization:"https://cdn.webdatarocks.com/loc/es.json"},report:{dataSource:{data:getData()},slice:{reportFilters:[{uniqueName:"LinkedIn Skill"},{uniqueName:"Gender"},{uniqueName:"Country",filter:{type:"top",quantity:7,measure:"id"}},{uniqueName:"University"}],rows:[{uniqueName:"Job Title",filter:{type:"top",quantity:10,measure:"Training Costs",members:["Job Title.undefined"],negation:!0}}],columns:[{uniqueName:"Measures"}],measures:[{uniqueName:"Month Salary",aggregation:"median",format:"3mktdw2a"},{uniqueName:"Retention Rate",formula:'1 - average("Turnover Rate")',caption:"Retention Rate",format:"3nipobj2"},{uniqueName:"Turnover Rate",aggregation:"average",format:"3nk8bwn5"},{uniqueName:"Employee Engagement",aggregation:"average",format:"3mkvqvgo"},{uniqueName:"Productivity",formula:'sum("Revenue per employee") / sum("Hours Spent for Project")',caption:"Employee Productivity",format:"3nihmmyj"},{uniqueName:"id",aggregation:"count",active:!1},{uniqueName:"Revenue per employee",aggregation:"average",active:!1},{uniqueName:"Absent days",aggregation:"average",active:!1},{uniqueName:"Employees Number",formula:'count("id") ',caption:"Employees Number",active:!1},{uniqueName:"Employee Productivity",formula:'sum("Revenue per employee") / sum("Hours Spent for Project") ',caption:"Employee Productivity",active:!1,format:"3mktdlw8"},{uniqueName:"Minimum Salary",formula:'min("Month Salary") ',caption:"Minimum Salary",active:!1},{uniqueName:"Maximum Salary",formula:'max("Month Salary") ',caption:"Maximum Salary",active:!1},{uniqueName:"Total Overtime Hours",formula:'sum("Overtime Hours") ',caption:"Total Overtime Hours",active:!1}],sorting:{column:{type:"desc",tuple:[],measure:"Month Salary"}}},conditions:[{formula:"#value < 2000",measure:"Month Salary",format:{backgroundColor:"#f45328",color:"#FFFFFF"},isTotal:!1},{formula:"#value> 7500",measure:"Month Salary",format:{backgroundColor:"#0598df",color:"#FFFFFF"}}],formats:[{name:"3mktdlw8",thousandsSeparator:" ",decimalSeparator:".",decimalPlaces:2,currencySymbol:"",currencySymbolAlign:"left",nullValue:"",textAlign:"right",isPercent:!1},{name:"3nipobj2",thousandsSeparator:" ",decimalSeparator:".",decimalPlaces:2,currencySymbol:"",currencySymbolAlign:"left",nullValue:"",textAlign:"right",isPercent:!0},{name:"3mktdw2a",thousandsSeparator:" ",decimalSeparator:".",currencySymbol:"$",currencySymbolAlign:"left",nullValue:"",textAlign:"right",isPercent:!1},{name:"3mkvqvgo",thousandsSeparator:" ",decimalSeparator:".",decimalPlaces:2,currencySymbol:"",currencySymbolAlign:"left",nullValue:"",textAlign:"right",isPercent:!0},{name:"3nihmmyj",thousandsSeparator:" ",decimalSeparator:".",decimalPlaces:2,currencySymbol:"$",currencySymbolAlign:"left",nullValue:"",textAlign:"right",isPercent:!1},{name:"3nk8bwn5",thousandsSeparator:" ",decimalSeparator:".",decimalPlaces:2,currencySymbol:"",currencySymbolAlign:"left",nullValue:"",textAlign:"right",isPercent:!0}]},reportcomplete:function(){pivot.off("reportcomplete"),applyTheme(),createColumnRangeChart(),createBarChart(),createPieChart(),createColumnChart(),createColumnChart2(),createPieChart2(),createAreaChart(),createBarChart2(),createBarChart3(),createBarChart4()}});</script>    <div id="columnRangeContainer"></div>
+    <div id="barChartContainer"></div>
+    <div id="pieChartContainer-2"></div>
+    <div id="pieChartContainer"></div>
+    <div id="columnChartContainer"></div>
+    <div id="barChartContainer-3"></div>
+    <div id="areaChartContainer"></div>
+    <div id="barChartContainer-2"></div>
+    <div id="columnChartContainer-2"></div>
+    <div id="barChartContainer-4"></div>
+</body>
+
+</html>
